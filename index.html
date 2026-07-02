@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Dibbs</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="firstdibbs_app.css">
+</head>
+<body>
+<div id="toasts"></div>
+
+<!-- ══════════════════════════════════
+     ROLE SELECTOR
+══════════════════════════════════ -->
+<div id="roleSelector">
+  <div class="rs-top">
+    <div class="rs-logo">
+      <img src="first-dibbs-logo.png" class="rs-logo-img" alt="First Dibbs">
+      <div class="rs-wordmark"><em>First</em> Dibbs</div>
+    </div>
+    <div class="rs-tagline">Chicago Business Network</div>
+    <div class="rs-question">Who are you here as?</div>
+  </div>
+
+  <div class="rs-cards">
+    <!-- PROVIDER -->
+    <div class="rs-card prov" onclick="enterPortal('provider')">
+      <div class="rs-card-badge"><i data-lucide="crosshair" class="rs-badge-ico"></i> Service Provider</div>
+      <div class="rs-card-ico"><i data-lucide="briefcase"></i></div>
+      <div class="rs-card-title">I offer services to businesses</div>
+      <div class="rs-card-desc">You're an accountant, lawyer, IT firm, marketer, or other B2B service provider. First Dibbs alerts you the moment a new company registers nearby so you can reach out first.</div>
+      <div class="rs-feats">
+        <div class="rs-feat">Get notified when new companies register near you</div>
+        <div class="rs-feat">Claim leads before your competitors</div>
+        <div class="rs-feat">Track your outreach pipeline</div>
+        <div class="rs-feat">Set your industry &amp; coverage radius</div>
+      </div>
+      <button class="rs-cta">Enter as Service Provider →</button>
+    </div>
+
+    <!-- CUSTOMER -->
+    <div class="rs-card cust" onclick="enterPortal('customer')">
+      <div class="rs-card-badge"><i data-lucide="building-2" class="rs-badge-ico"></i> New Business</div>
+      <div class="rs-card-ico"><i data-lucide="rocket"></i></div>
+      <div class="rs-card-title">I just started a new company</div>
+      <div class="rs-card-desc">You recently registered your business and want to connect with the right service providers — accountants, lawyers, IT support, and more — without the cold-call chaos.</div>
+      <div class="rs-feats">
+        <div class="rs-feat">See which providers want to work with you</div>
+        <div class="rs-feat">Read intros &amp; accept the right fit</div>
+        <div class="rs-feat">Browse all providers by category</div>
+        <div class="rs-feat">Free to join — providers come to you</div>
+      </div>
+      <button class="rs-cta">Enter as New Business →</button>
+    </div>
+  </div>
+  <div class="rs-footer">
+    <span class="rs-footer-live"></span>
+    <b>18</b>&nbsp;new businesses registered this week
+    <span class="rs-footer-sep">·</span>
+    <b>312</b>&nbsp;active providers
+    <span class="rs-footer-sep">·</span>
+    Chicago metro
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PROVIDER PORTAL  )
+══════════════════════════════════ -->
+<div id="providerPortal">
+</div>
+
+<!-- ══════════════════════════════════
+     CUSTOMER PORTAL
+══════════════════════════════════ -->
+<div id="customerPortal">
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/provider.js"></script>
+<script src="js/customer.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>
